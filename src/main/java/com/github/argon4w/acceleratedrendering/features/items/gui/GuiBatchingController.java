@@ -36,7 +36,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
-import net.neoforged.neoforge.client.ItemDecoratorHandler;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -338,23 +337,23 @@ public class GuiBatchingController {
 				CoreFeature	.resetRenderingGui	();
 				graphics	.flush				();
 				drawAllBuffers					();
-
-				for (int index = 0, size = decoratorDrawContexts.size(); index < size; index ++) {
-					var context = decoratorDrawContexts.get(index);
-
-					poseStack.pushPose();
-					poseStack.withPose(context.transform(), context.normal());
-
-					context.handler().render(
-							graphics,
-							context.font	(),
-							context.stack	(),
-							context.xOffset	(),
-							context.yOffset	()
-					);
-
-					graphics.pose().popPose();
-				}
+                // TODO IMPLEMENT FOR FABRIC
+//				for (int index = 0, size = decoratorDrawContexts.size(); index < size; index ++) {
+//					var context = decoratorDrawContexts.get(index);
+//
+//					poseStack.pushPose();
+//					poseStack.withPose(context.transform(), context.normal());
+//
+//					context.handler().render(
+//							graphics,
+//							context.font	(),
+//							context.stack	(),
+//							context.xOffset	(),
+//							context.yOffset	()
+//					);
+//
+//					graphics.pose().popPose();
+//				}
 
 				for (int index = 0, size = highlightDrawContexts.size(); index < size; index ++) {
 					var context = highlightDrawContexts.get(index);
@@ -362,13 +361,12 @@ public class GuiBatchingController {
 					poseStack.pushPose();
 					poseStack.withPose(context.transform(), context.normal());
 
-					AbstractContainerScreen.renderSlotHighlight(
-							graphics,
-							context.highlightX	(),
-							context.highlightY	(),
-							context.blitOffset	(),
-							context.color		()
-					);
+				AbstractContainerScreen.renderSlotHighlight(
+						graphics,
+						context.highlightX	(),
+						context.highlightY	(),
+						context.blitOffset	()
+				);
 
 					graphics.pose().popPose();
 				}
@@ -772,35 +770,35 @@ public class GuiBatchingController {
 		}
 	}
 
-	@SuppressWarnings("UnstableApiUsage")
-	public void submitCustomDecorator(
-			Matrix4f				transform,
-			Matrix3f				normal,
-			ItemDecoratorHandler	handler,
-			Font					font,
-			ItemStack				itemStack,
-			int						xOffset,
-			int						yOffset
-	) {
-		var range = Range.capture();
-
-		var depth = getDepth(transform, 1.0f);
-		var batch = getBatch(range);
-		var layer = getLayer(depth);
-
-		var context = new DecoratorDrawContext(
-				new Matrix4f(transform),
-				new Matrix3f(normal),
-				handler,
-				font,
-				itemStack,
-				xOffset,
-				yOffset
-		);
-
-		batch.getDecoratorDrawContexts().add(context);
-		layer							.add(context);
-	}
+//	@SuppressWarnings("UnstableApiUsage")
+//	public void submitCustomDecorator(
+//			Matrix4f				transform,
+//			Matrix3f				normal,
+//			ItemDecoratorHandler	handler,
+//			Font					font,
+//			ItemStack				itemStack,
+//			int						xOffset,
+//			int						yOffset
+//	) {
+//		var range = Range.capture();
+//
+//		var depth = getDepth(transform, 1.0f);
+//		var batch = getBatch(range);
+//		var layer = getLayer(depth);
+//
+//		var context = new DecoratorDrawContext(
+//				new Matrix4f(transform),
+//				new Matrix3f(normal),
+//				handler,
+//				font,
+//				itemStack,
+//				xOffset,
+//				yOffset
+//		);
+//
+//		batch.getDecoratorDrawContexts().add(context);
+//		layer							.add(context);
+//	}
 
 	public void submitHighlight(
 			Matrix4f	transform,
