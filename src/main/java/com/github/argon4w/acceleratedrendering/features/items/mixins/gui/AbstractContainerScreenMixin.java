@@ -2,7 +2,10 @@ package com.github.argon4w.acceleratedrendering.features.items.mixins.gui;
 
 import com.github.argon4w.acceleratedrendering.core.CoreFeature;
 import com.github.argon4w.acceleratedrendering.features.items.AcceleratedItemRenderingFeature;
+import com.github.argon4w.acceleratedrendering.core.CoreFeature;
 import com.github.argon4w.acceleratedrendering.features.items.gui.GuiBatchingController;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -154,15 +157,7 @@ public abstract class AbstractContainerScreenMixin {
 
 	@Inject(
 			method	= "render",
-			at		= {
-					@At(
-							value	= "INVOKE",
-							target	= "Lnet/neoforged/bus/api/IEventBus;post(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;",
-							shift	= At.Shift.BEFORE,
-							ordinal	= 1
-					),
-					@At("TAIL")
-			}
+			at		= @At("TAIL")
 	)
 	public void liftGlobalLayer(
 			GuiGraphics						guiGraphics,
@@ -197,14 +192,9 @@ public abstract class AbstractContainerScreenMixin {
 		}
 	}
 
-	@WrapMethod(method = "renderSlotHighlight(Lnet/minecraft/client/gui/GuiGraphics;IIII)V")
-	private static void startRenderHighlight(
-			GuiGraphics		guiGraphics,
-			int				highlightX,
-			int				highLightY,
-			int				blitOffset,
-			int				color,
-			Operation<Void>	original
+    @WrapMethod(method = "renderSlotHighlight")
+    private static void startRenderHighlight(
+        GuiGraphics guiGraphics, int x, int y, int blitOffset, Operation<Void> original
 	) {
 		if (		!	CoreFeature.isLoaded				()
 				||	!	CoreFeature.isGuiBatching			()
@@ -212,10 +202,9 @@ public abstract class AbstractContainerScreenMixin {
 		) {
 			original.call(
 					guiGraphics,
-					highlightX,
-					highLightY,
-					blitOffset,
-					color
+                	x,
+					y,
+					blitOffset
 			);
 			return;
 		}
@@ -225,10 +214,10 @@ public abstract class AbstractContainerScreenMixin {
 		GuiBatchingController.INSTANCE.submitHighlight(
 				last.pose	(),
 				last.normal	(),
-				highlightX,
-				highLightY,
+				x,
+				y,
 				blitOffset,
-				color
+                -2130706433
 		);
 	}
 }
