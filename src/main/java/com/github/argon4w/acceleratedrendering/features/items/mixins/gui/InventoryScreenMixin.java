@@ -17,7 +17,8 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin			(InventoryScreen		.class)
 public class InventoryScreenMixin {
 
-	@WrapMethod(method = "renderEntityInInventoryFollowsAngle")
+	/// `renderEntityInInventoryFollowsAngle` does not exist in fabric
+	//@WrapMethod(method = "renderEntityInInventoryFollowsAngle")
 	private static void renderEntityInInventoryFollowsAngleFast(
 			GuiGraphics		guiGraphics,
 			int				x1,

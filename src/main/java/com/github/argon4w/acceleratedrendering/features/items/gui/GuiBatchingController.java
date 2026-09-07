@@ -173,7 +173,7 @@ public class GuiBatchingController {
 					poseStack.pushPose();
 					poseStack.withPose(context.transform(), context.normal());
 
-					InventoryScreen.renderEntityInInventoryFollowsAngle(
+					renderEntityInInventoryFollowsAngle(
 							graphics,
 							context.x1				(),
 							context.y1				(),
@@ -894,6 +894,46 @@ public class GuiBatchingController {
 
 	public static float getDepth(Matrix4f matrix) {
 		return matrix.m32();
+	}
+
+	public static void renderEntityInInventoryFollowsAngle(
+		GuiGraphics p_282802_,
+		int p_275688_,
+		int p_275245_,
+		int p_275535_,
+		int p_294406_,
+		int p_294663_,
+		float p_275604_,
+		float angleXComponent,
+		float angleYComponent,
+		LivingEntity p_275689_
+	) {
+		float f = (float)(p_275688_ + p_275535_) / 2.0F;
+		float f1 = (float)(p_275245_ + p_294406_) / 2.0F;
+		p_282802_.enableScissor(p_275688_, p_275245_, p_275535_, p_294406_);
+		Quaternionf quaternionf = (new Quaternionf()).rotateZ((float)Math.PI);
+		Quaternionf quaternionf1 = (new Quaternionf()).rotateX(angleYComponent * 20.0F * ((float)Math.PI / 180F));
+		quaternionf.mul(quaternionf1);
+		float f4 = p_275689_.yBodyRot;
+		float f5 = p_275689_.getYRot();
+		float f6 = p_275689_.getXRot();
+		float f7 = p_275689_.yHeadRotO;
+		float f8 = p_275689_.yHeadRot;
+		p_275689_.yBodyRot = 180.0F + angleXComponent * 20.0F;
+		p_275689_.setYRot(180.0F + angleXComponent * 40.0F);
+		p_275689_.setXRot(-angleYComponent * 20.0F);
+		p_275689_.yHeadRot = p_275689_.getYRot();
+		p_275689_.yHeadRotO = p_275689_.getYRot();
+		float f9 = p_275689_.getScale();
+		Vector3f vector3f = new Vector3f(0.0F, p_275689_.getBbHeight() / 2.0F + p_275604_ * f9, 0.0F);
+		float f10 = (float)p_294663_ / f9;
+		InventoryScreen.renderEntityInInventory(p_282802_, f, f1, f10, vector3f, quaternionf, quaternionf1, p_275689_);
+		p_275689_.yBodyRot = f4;
+		p_275689_.setYRot(f5);
+		p_275689_.setXRot(f6);
+		p_275689_.yHeadRotO = f7;
+		p_275689_.yHeadRot = f8;
+		p_282802_.disableScissor();
 	}
 
 	public record Range(

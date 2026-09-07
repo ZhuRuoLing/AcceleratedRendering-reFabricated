@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
@@ -370,7 +371,7 @@ public class GuiGraphicsMixin {
 
 	@WrapMethod(method = "renderTooltipInternal")
 	public void captureInBatchTooltip(
-			Font							font,
+			Font font,
 			List<ClientTooltipComponent>	components,
 			int								mouseX,
 			int								mouseY,
