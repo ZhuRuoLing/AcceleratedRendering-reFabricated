@@ -23,10 +23,11 @@
 		]
 	},
 	"mixins": [
-		"acceleratedrendering.compat.iris.mixins.json",
 		"acceleratedrendering.compat.immediatelyfast.mixins.json",
-		"acceleratedrendering.compat.tweakmore.mixins.json",
+		"acceleratedrendering.compat.iris.mixins.json",
 		"acceleratedrendering.compat.trinkets.mixins.json",
+		"acceleratedrendering.compat.tweakmore.mixins.json",
+		"acceleratedrendering.compat.vanilla.mixins.json",
 		"acceleratedrendering.core.mixins.json",
 		"acceleratedrendering.feature.entities.mixins.json",
 		"acceleratedrendering.feature.entitymodelfeature.mixins.json",
@@ -34,9 +35,9 @@
 		"acceleratedrendering.feature.geckolib.mixins.json",
 		"acceleratedrendering.feature.items.mixins.json",
 		"acceleratedrendering.feature.modelparts.mixins.json",
+		"acceleratedrendering.feature.modernui.mixins.json",
 		"acceleratedrendering.feature.text.mixins.json",
-		"acceleratedrendering.feature.touhoulittlemaid.mixins.json",
-		"acceleratedrendering.feature.modernui.mixins.json"
+		"acceleratedrendering.feature.touhoulittlemaid.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.16.10",
