@@ -163,18 +163,18 @@ public class TextLayoutMixin {
 			float											positionZ,
 			Operation<VertexConsumer>						original,
 			@Share("skipGlyph")				LocalBooleanRef	skipGlyph,
-			@Local(name = "glyph")			GLBakedGlyph	glyph,
-			@Local(name = "rx")				float			glyphX,
-			@Local(name = "ry")				float			glyphY,
-			@Local(name = "w")				float			width,
-			@Local(name = "h")				float			height,
-			@Local(name = "upSkew")			float			upSkew,
-			@Local(name = "downSkew")		float			downSkew,
-			@Local(name = "r")				int				red,
-			@Local(name = "g")				int				green,
-			@Local(name = "b")				int				blue,
-			@Local(name = "a")				int				alpha,
-			@Local(name = "packedLight")	int				packedLight
+			@Local(index = 33)				GLBakedGlyph	glyph,
+			@Local(index = 35)				float			glyphX,
+			@Local(index = 36)				float			glyphY,
+			@Local(index = 37)				float			width,
+			@Local(index = 38)				float			height,
+			@Local(index = 46)				float			upSkew,
+			@Local(index = 47)				float			downSkew,
+			@Local(index = 5)				int				red,
+			@Local(index = 6)				int				green,
+			@Local(index = 7)				int				blue,
+			@Local(index = 8)				int				alpha,
+			@Local(index = 14)				int				packedLight
 	) {
 		var extension = instance.getAccelerated();
 
@@ -240,10 +240,10 @@ public class TextLayoutMixin {
 			float											positionZ,
 			Operation<VertexConsumer>						original,
 			@Share("skipBg")				LocalBooleanRef	skipBg,
-			@Local(name = "x")				float			backgroundX,
-			@Local(name = "top")			float			backgroundTop,
-			@Local(name = "bgColor")		int				backgroundColor,
-			@Local(name = "packedLight")	int				packedLight
+			@Local(index = 3)				float			backgroundX,
+			@Local(index = 4)				float			backgroundTop,
+			@Local(index = 13)				int				backgroundColor,
+			@Local(index = 14)				int				packedLight
 	) {
 		var extension = instance.getAccelerated();
 
@@ -300,17 +300,17 @@ public class TextLayoutMixin {
 			float											positionZ,
 			Operation<VertexConsumer>						original,
 			@Share("skipOutline") 			LocalBooleanRef	skipOutline,
-			@Local(name = "glyph")			GLBakedGlyph	glyph,
-			@Local(name = "rx")				float			glyphX,
-			@Local(name = "ry")				float			glyphY,
-			@Local(name = "w")				float			width,
-			@Local(name = "h")				float			height,
-			@Local(name = "sBloat")			float			sBloat,
-			@Local(name = "r")				int				red,
-			@Local(name = "g")				int				green,
-			@Local(name = "b")				int				blue,
-			@Local(name = "a")				int				alpha,
-			@Local(name = "packedLight")	int				packedLight
+			@Local(index = 21)				GLBakedGlyph	glyph,
+			@Local(index = 23)				float			glyphX,
+			@Local(index = 24)				float			glyphY,
+			@Local(index = 25)				float			width,
+			@Local(index = 26)				float			height,
+			@Local(index = 18)				float			sBloat,
+			@Local(index = 5)				int				red,
+			@Local(index = 6)				int				green,
+			@Local(index = 7)				int				blue,
+			@Local(index = 8)				int				alpha,
+			@Local(index = 9)				int				packedLight
 	) {
 		var extension = instance.getAccelerated();
 

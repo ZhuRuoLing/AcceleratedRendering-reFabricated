@@ -40,7 +40,7 @@ public class MeshUploaderMixin {
 			int						vertexOffset,
 			int						varyingOffset,
 			CallbackInfo			ci,
-			@Local(name = "i") int	offset
+			@Local(index = 6) int	offset
 	) {
 		if (buffers.getEnvironment() instanceof IrisBufferEnvironment iris && iris.useIris()) {
 			IRIS_INFO_ENTITY		.putShortAt(meshInfoAddress, offset, ((IIrisMeshInfoCache) meshInfos).getRenderedEntity		(offset));

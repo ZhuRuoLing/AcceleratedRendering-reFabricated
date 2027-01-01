@@ -76,7 +76,7 @@ public class BannerRendererMixin {
 			Material				material,
 			DyeColor				color,
 			Operation<Void>			original,
-			@Local(name = "i") int	index
+			@Local(index = 10) int	index
 	) {
 		var pass = CoreFeature.isLoaded			()
 				&& ModsFeature.isEnabled		()

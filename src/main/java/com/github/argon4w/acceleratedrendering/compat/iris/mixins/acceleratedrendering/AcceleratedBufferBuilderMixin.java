@@ -84,7 +84,7 @@ public class AcceleratedBufferBuilderMixin implements IIrisAcceleratedBufferBuil
 			float								pNormalY,
 			float								pNormalZ,
 			CallbackInfo						ci,
-			@Local(name = "vertexAddress") long	vertexAddress
+			@Local(index = 12) long				vertexAddress
 	) {
 		addIrisData(vertexAddress);
 	}
@@ -115,7 +115,7 @@ public class AcceleratedBufferBuilderMixin implements IIrisAcceleratedBufferBuil
 			),
 			remap 	= false
 	)
-	public void addIrisMesh(CallbackInfo ci, @Local(name = "vertexAddress") long vertexAddress) {
+	public void addIrisMesh(CallbackInfo ci, @Local(index = 8) long vertexAddress) {
 		addIrisData(vertexAddress);
 	}
 

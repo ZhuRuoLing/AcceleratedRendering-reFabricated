@@ -41,8 +41,8 @@ public class GuiBatchingControllerMixin {
 			List<?>													drawContexts,
 			Object													itemRenderContext,
 			Operation<Boolean>										original,
-			@Local(name = "blockLight")	boolean						blockLight,
-			@Local(name = "batch")		GuiBatchingController.Batch	batch
+			@Local(index = 9)			boolean						blockLight,
+			@Local(index = 12)			GuiBatchingController.Batch	batch
 	) {
 		var pass =	!	CoreFeature		.isLoaded			()
 				||	!	FilterFeature	.isEnabled			()
@@ -69,10 +69,10 @@ public class GuiBatchingControllerMixin {
 	public void flushFilteredItems(
 			GuiGraphics														graphics,
 			CallbackInfoReturnable<Float>									cir,
-			@Local(name = "bufferSource")	MultiBufferSource.BufferSource	bufferSource,
-			@Local(name = "itemRenderer")	ItemRenderer					itemRenderer,
-			@Local(name = "poseStack")		PoseStack						poseStack,
-			@Local(name = "batch")			GuiBatchingController.Batch		batch
+			@Local(index = 3)				MultiBufferSource.BufferSource	bufferSource,
+			@Local(index = 2)				ItemRenderer					itemRenderer,
+			@Local(index = 4)				PoseStack						poseStack,
+			@Local(index = 8)				GuiBatchingController.Batch		batch
 	) {
 		AcceleratedEntityRenderingFeature	.useVanillaPipeline();
 		AcceleratedItemRenderingFeature		.useVanillaPipeline();

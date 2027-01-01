@@ -30,11 +30,11 @@ public class MeshUploadingProgramDispatcherMixin {
 			Collection<AcceleratedBufferBuilder>						builders,
 			AcceleratedRingBuffers.Buffers								buffers,
 			CallbackInfo												ci,
-			@Local(name = "meshInfos")		IMeshInfoCache				meshInfos,
-			@Local(name = "builder")		AcceleratedBufferBuilder	builder,
-			@Local(name = "offset")			int							offset,
-			@Local(name = "i")				int							i,
-			@Local(name = "vertexAddress")	long						vertexAddress
+			@Local(index = 27)				IMeshInfoCache				meshInfos,
+			@Local(index = 5)				AcceleratedBufferBuilder	builder,
+			@Local(index = 31)				int							offset,
+			@Local(index = 30)				int							i,
+			@Local(index = 10)				long						vertexAddress
 	) {
 		((IIrisAcceleratedBufferBuilder) builder).getEntityIdOffset().putShortAt(vertexAddress + 0L, offset, ((IIrisMeshInfoCache) meshInfos).getRenderedEntity		(i));
 		((IIrisAcceleratedBufferBuilder) builder).getEntityIdOffset().putShortAt(vertexAddress + 2L, offset, ((IIrisMeshInfoCache) meshInfos).getRenderedBlockEntity(i));

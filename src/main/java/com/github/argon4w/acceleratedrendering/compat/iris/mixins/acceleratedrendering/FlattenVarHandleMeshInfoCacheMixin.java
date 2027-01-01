@@ -60,7 +60,7 @@ public class FlattenVarHandleMeshInfoCacheMixin implements IIrisMeshInfoCache {
 			int									sharing,
 			int									shouldCull,
 			CallbackInfo						ci,
-			@Local(name = "infoIndex") int		infoIndex
+			@Local(index = 6) int				infoIndex
 	) {
 		HANDLE.set(cache, infoIndex + RENDERED_ENTITY_OFFSET,		CapturedRenderingState.INSTANCE.getCurrentRenderedEntity		());
 		HANDLE.set(cache, infoIndex + RENDERED_BLOCK_ENTITY_OFFSET,	CapturedRenderingState.INSTANCE.getCurrentRenderedBlockEntity	());

@@ -59,7 +59,7 @@ public class UnsafeMemoryMeshInfoCacheMixin implements IIrisMeshInfoCache {
 			int									sharing,
 			int									shouldCull,
 			CallbackInfo						ci,
-			@Local(name = "infoAddress") long	infoAddress
+			@Local(index = 6) long				infoAddress
 	) {
 		UNSAFE.putInt(infoAddress + RENDERED_ENTITY_OFFSET,			CapturedRenderingState.INSTANCE.getCurrentRenderedEntity		());
 		UNSAFE.putInt(infoAddress + RENDERED_BLOCK_ENTITY_OFFSET,	CapturedRenderingState.INSTANCE.getCurrentRenderedBlockEntity	());
